@@ -77,16 +77,18 @@ def test_max_mb_limit():
             _make_wav(raw / f"clip_{i:03d}.wav", sr=32000, duration_sec=10.0)
 
         import sys
+
         sys.argv = [
             "preprocess",
-            "--raw-dir", str(raw.parent),
-            "--out-dir", str(out),
-            "--max-mb", "0.5",
+            "--raw-dir",
+            str(raw.parent),
+            "--out-dir",
+            str(out),
+            "--max-mb",
+            "0.5",
         ]
         main()
 
         manifest = json.loads((out / "manifest.json").read_text())
-        total = sum(
-            (out / e["path"]).stat().st_size for e in manifest
-        )
+        total = sum((out / e["path"]).stat().st_size for e in manifest)
         assert total < 1.0 * 1024 * 1024

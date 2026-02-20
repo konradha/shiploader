@@ -1,5 +1,3 @@
-"""uatr_data package."""
-
 from .config import (
     DATA_DIR,
     DEEPSHIP_AIS,

@@ -22,7 +22,7 @@ def window_audio(audio, sr, window_sec):
     n_windows = len(audio) // window_samples
     for i in range(n_windows):
         start = i * window_samples
-        yield audio[start:start + window_samples]
+        yield audio[start : start + window_samples]
 
 
 def process_file(src, dst_dir, sr_target, window_sec):
@@ -101,7 +101,9 @@ def main():
     with open(manifest_path, "w") as f:
         json.dump(manifest, f, indent=2)
 
-    print(f"{len(manifest)} windows, {total_bytes / 1024 / 1024:.1f} MB → {manifest_path}")
+    print(
+        f"{len(manifest)} windows, {total_bytes / 1024 / 1024:.1f} MB → {manifest_path}"
+    )
 
 
 if __name__ == "__main__":
